@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Code Eater</title>
+  <title>Code Eater Frame</title>
   <style>
     body {
       margin: 0;
@@ -12,53 +12,71 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
       font-family: Arial, sans-serif;
     }
 
-    /* 3D Card */
+    /* Outer Frame with white background */
+    .frame {
+      width: 250px;
+      height: 150px;
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+      background: #fff; /* White base background */
+      box-shadow: 0 0 40px rgba(255, 100, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Flame Overlay */
+    .flames {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, rgba(255,200,0,0.6) 10%, transparent 70%),
+                  radial-gradient(circle, rgba(255,100,0,0.5) 15%, transparent 60%),
+                  radial-gradient(circle, rgba(255,40,0,0.5) 20%, transparent 60%);
+      background-size: 200px 200px;
+      animation: fire 3s infinite linear;
+      filter: blur(40px);
+      mix-blend-mode: screen; /* flame glow on white */
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    @keyframes fire {
+      0% { transform: translateY(0) scale(1); opacity: 0.9; }
+      50% { transform: translateY(-30px) scale(1.1); opacity: 1; }
+      100% { transform: translateY(0) scale(1); opacity: 0.9; }
+    }
+
+    /* Inner Card */
     .card {
-      width: 300px;
-      height: 200px;
-      background: rgba(20, 20, 20, 0.8);
+      width: 250px;
+      height: 150px;
+      background: rgba(20, 20, 20, 0.95);
       border-radius: 15px;
-      box-shadow: 0 10px 30px rgba(255, 100, 0, 0.6);
-      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(255, 140, 0, 0.6);
+      backdrop-filter: blur(6px);
       display: flex;
       align-items: center;
       justify-content: center;
       perspective: 1000px;
       animation: float 4s ease-in-out infinite;
+      position: relative;
+      z-index: 1;
     }
 
     @keyframes float {
       0%, 100% { transform: translateY(0) rotateY(0); }
-      50% { transform: translateY(-20px) rotateY(10deg); }
+      50% { transform: translateY(-15px) rotateY(8deg); }
     }
 
-    /* Flame Background */
-    .flames {
-      position: absolute;
-      width: 200%;
-      height: 200%;
-      background: radial-gradient(circle, rgba(255,140,0,0.4) 10%, transparent 70%),
-                  radial-gradient(circle, rgba(255,60,0,0.4) 15%, transparent 60%),
-                  radial-gradient(circle, rgba(255,200,0,0.3) 20%, transparent 60%);
-      background-size: 200px 200px;
-      animation: fire 3s infinite linear;
-      filter: blur(60px);
-      z-index: -1;
-    }
-
-    @keyframes fire {
-      0% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-30px) scale(1.1); }
-      100% { transform: translateY(0) scale(1); }
-    }
-
-    /* Text inside flame */
+    /* Text inside card */
     .card h1 {
-      font-size: 2.2rem;
+      font-size: 1.8rem;
       font-weight: bold;
       text-transform: uppercase;
       color: transparent;
@@ -71,7 +89,7 @@
       -webkit-background-clip: text;
       background-clip: text;
       animation: gradientMove 6s linear infinite;
-      text-shadow: 0 0 20px rgba(255, 140, 0, 0.8);
+      text-shadow: 0 0 25px rgba(255, 140, 0, 1);
     }
 
     @keyframes gradientMove {
@@ -83,9 +101,11 @@
   </style>
 </head>
 <body>
-  <div class="flames"></div>
-  <div class="card">
-    <h1>CODE EATER</h1>
+  <div class="frame">
+    <div class="flames"></div>
+    <div class="card">
+      <h1>CODE EATER</h1>
+    </div>
   </div>
 </body>
 </html>
