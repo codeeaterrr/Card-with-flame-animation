@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Code Eater</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+    }
+
+    /* 3D Card */
+    .card {
+      width: 300px;
+      height: 200px;
+      background: rgba(20, 20, 20, 0.8);
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(255, 100, 0, 0.6);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1000px;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotateY(0); }
+      50% { transform: translateY(-20px) rotateY(10deg); }
+    }
+
+    /* Flame Background */
+    .flames {
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,140,0,0.4) 10%, transparent 70%),
+                  radial-gradient(circle, rgba(255,60,0,0.4) 15%, transparent 60%),
+                  radial-gradient(circle, rgba(255,200,0,0.3) 20%, transparent 60%);
+      background-size: 200px 200px;
+      animation: fire 3s infinite linear;
+      filter: blur(60px);
+      z-index: -1;
+    }
+
+    @keyframes fire {
+      0% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-30px) scale(1.1); }
+      100% { transform: translateY(0) scale(1); }
+    }
+
+    /* Text inside flame */
+    .card h1 {
+      font-size: 2.2rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      color: transparent;
+      background: linear-gradient(
+        90deg, 
+        #ff0000, #ff7300, #fffb00, #48ff00, 
+        #00ffd5, #002bff, #7a00ff, #ff00ab, #ff0000
+      );
+      background-size: 500% 500%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      animation: gradientMove 6s linear infinite;
+      text-shadow: 0 0 20px rgba(255, 140, 0, 0.8);
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+  </style>
+</head>
+<body>
+  <div class="flames"></div>
+  <div class="card">
+    <h1>CODE EATER</h1>
+  </div>
+</body>
+</html>
